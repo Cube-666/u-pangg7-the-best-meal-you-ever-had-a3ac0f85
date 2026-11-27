@@ -24,6 +24,9 @@ const OUTPUT_PATH = "/output/entry.txt";
 // and a single sentence: no newline inside, nothing attached. A single
 // sentence also ends with a terminator (. ! ?) and never holds a second
 // one, so a ". " inside the line is rejected as a second sentence.
+// Note the ". " check is safe for this entry's "2 a.m.,": its periods are
+// followed by letters or a comma, never by a space, so the abbreviation
+// does not trip the second-sentence guard.
 function isValidLine(line: string): boolean {
   if (line.length < 1 || line.length > 200) return false;
   if (line.trim().length === 0) return false;
