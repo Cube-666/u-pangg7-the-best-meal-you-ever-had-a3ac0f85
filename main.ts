@@ -21,11 +21,15 @@ const LINE =
 const OUTPUT_PATH = "/output/entry.txt";
 
 // A valid entry is UTF-8 text of 1 to 200 characters, not only whitespace,
-// and a single sentence: no newline inside, nothing attached.
+// and a single sentence: no newline inside, nothing attached. A single
+// sentence also ends with a terminator (. ! ?) and never holds a second
+// one, so a ". " inside the line is rejected as a second sentence.
 function isValidLine(line: string): boolean {
   if (line.length < 1 || line.length > 200) return false;
   if (line.trim().length === 0) return false;
   if (line.includes("\n") || line.includes("\r")) return false;
+  if (!/[.!?]$/.test(line)) return false;
+  if (line.includes(". ")) return false;
   return true;
 }
 
